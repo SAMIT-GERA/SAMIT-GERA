@@ -1,0 +1,33 @@
+name: Refresh Commit City
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-city
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Render the public contribution calendar
+        env:
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: python3 scripts/contribution_city.py --user "$PROFILE_OWNER"
+      - name: Commit the skyline if it changed
+        run: |
+          git add assets/contribution-city.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh contribution skyline'
+          git push
