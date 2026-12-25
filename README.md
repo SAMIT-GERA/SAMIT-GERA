@@ -23,10 +23,9 @@
 
 ## Selected work
 
-| Project | What it does |
-| --- | --- |
-| **[EAGLE](https://github.com/SAMIT-GERA/EAGLE)** · AI agent security | Screens supplier documents, controls which actions Gemini can take, and logs what ran. Built with Eeshaan Shukla for the CGI AgentOps Hackathon 2026.<br>**TypeScript · React · Express** |
-| **[Oil Spill Forensics](https://github.com/SAMIT-GERA/Oil-Spill_)** · Early prototype | Explores Sentinel-1 radar imagery for oil-spill investigations. The public repo contains the initial detection API scaffold.<br>**Python · Sentinel-1 SAR** |
+<!-- To feature a project, add a bullet in this format: - **[Project name](https://github.com/SAMIT-GERA/repo)** — One sentence about what you built. -->
+- **[EAGLE](https://github.com/SAMIT-GERA/EAGLE)** — Screens supplier documents, controls which actions Gemini can take, and logs what ran. Built with Eeshaan Shukla for the CGI AgentOps Hackathon 2026. **TypeScript · React · Express**
+- **[Oil Spill Forensics](https://github.com/SAMIT-GERA/Oil-Spill_)** — Early prototype exploring Sentinel-1 radar imagery for oil-spill investigations. The public repo contains the initial detection API scaffold. **Python · Sentinel-1 SAR**
 
 ## Current research
 

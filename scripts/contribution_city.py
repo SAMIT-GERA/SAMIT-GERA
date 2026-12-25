@@ -180,13 +180,20 @@ def main():
     else:
         request = Request(
             f"https://github.com/users/{options.user}/contributions",
-            headers={"Accept-Language": "en-US", "User-Agent": "GitHub-profile-contribution-city"},
+            headers={
+                "Accept-Language": "en-US",
+                "Cache-Control": "no-cache",
+                "User-Agent": "GitHub-profile-contribution-city",
+            },
         )
         with urlopen(request, timeout=30) as response:
             html = response.read().decode("utf-8")
-    svg = contribution_svg(calendar_days(html))
+    days = calendar_days(html)
+    svg = contribution_svg(days)
     options.output.parent.mkdir(parents=True, exist_ok=True)
-    options.output.write_text(svg, encoding="utf-8")
+    if not options.output.exists() or options.output.read_text(encoding="utf-8") != svg:
+        options.output.write_text(svg, encoding="utf-8")
+    print(f"{options.user}: {sum(day.count for day in days.values()):,} visible contributions through {max(days)}")
 
 
 if __name__ == "__main__":
